@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地服务器测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .success {
+            color: green;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .info {
+            color: blue;
+            margin: 20px 0;
+        }
+        .warning {
+            color: red;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>本地服务器测试</h1>
+        <div class="success">✅ 本地服务器正在运行！</div>
+        <div class="info">这是一个本地测试页面，仅在本地服务器运行时可见。</div>
+        <div class="info">如果您能看到这个页面，说明您正在访问本地部署的项目。</div>
+        <div class="info">当前时间：<span id="time"></span></div>
+        <div class="warning">⚠️ 请确保您在浏览器中访问的是：http://127.0.0.1:8080</div>
+        <p>点击下方链接访问圣诞树项目：</p>
+        <a href="./index.html">🎄 访问本地圣诞树项目</a>
+    </div>
+    <script>
+        // 更新当前时间，确保页面是动态生成的
+        function updateTime() {
+            document.getElementById('time').textContent = new Date().toLocaleString();
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
